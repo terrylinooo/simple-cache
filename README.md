@@ -1,8 +1,8 @@
 # PSR-16 Simple Cache
 
-| GitHub Action | Travis CI |  Scrutinizer CI | Code Coverage | Code Quality |
-| ------------- | --------- | --------------- | ------------- | ------------ |
-| ![build](https://github.com/terrylinooo/simple-cache/workflows/build/badge.svg?branch=master) | [![Build Status](https://travis-ci.org/terrylinooo/simple-cache.svg?branch=master)](https://travis-ci.org/terrylinooo/simple-cache) | [![Build Status](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/build.png?b=master)](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/build-status/master) |  [![codecov](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/coverage.png?b=master)](https://codecov.io/gh/terrylinooo/simple-cache) |  [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/?branch=master)
+| GitHub Action | Scrutinizer CI | Code Coverage | Code Quality |
+| ------------- | --------------- | ------------- | ------------ |
+| ![build](https://github.com/terrylinooo/simple-cache/workflows/build/badge.svg?branch=master) | [![Build Status](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/build.png?b=master)](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/build-status/master) |  [![codecov](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/coverage.png?b=master)](https://codecov.io/gh/terrylinooo/simple-cache) |  [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/?branch=master)
 
 Caching, a common performance-boosting technique, is a staple feature in many frameworks and libraries. This interoperability allows libraries to utilize existing caching implementations rather than creating their own. PSR-6 has addressed this issue, but its formal and verbose nature complicates simple use cases. PSR-16 is a simpler approach seeks to create a streamlined standard interface for common situations, ensuring compatibility with PSR-6 in a straightforward manner.
 
@@ -151,7 +151,7 @@ $config = [
     'port'       => 27017,
     'user'       => null,
     'pass'       => null,
-    'database'   => 'test',
+    'dbname'     => 'test',
     'collection' => 'cache_data',
 ];
 ```
@@ -227,11 +227,11 @@ echo $cache->get('foo');
 echo $cache->get('foo2', 'placeholder');
 // bar2
 
-$example = $cache->get('foo3', 'placeholder');
+$example = $cache->get('foo4', 'placeholder');
 var_dump($example);
 // string(11) "placeholder"
 
-$example = $cache->get('foo4', 'placeholder');
+$example = $cache->get('foo3', 'placeholder');
 var_dump($example);
 /* 
     array(2) {
@@ -545,11 +545,9 @@ The all-in-one image in `tests/Fixture/docker` is still available through `compo
 
 ## Author
 
-- [Terry L.](https://terryl.in/) and contributers, such as [Jimmy](https://colocal.com) and others.
+Created by **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (English)](https://terryl.in/en/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
 
-#### The Origin of this Library
-
-This PHP library was created for the [12th Ironman Game](https://ithelp.ithome.com.tw/2020-12th-ironman) competition, hosted by ITHelp, a Taiwanese IT community. My chosen topic was "Road to PHP Master - The Best Practice in Open Source Code", composed in traditional Chinese. You can read it [here](https://ithelp.ithome.com.tw/users/20111119/ironman/3269) if you're interested.
+Also by the author: [PCDIY](https://pcdiy.com) — free online tools and file converters for media and code.
 
 ## License
 
