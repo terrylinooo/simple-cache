@@ -552,8 +552,6 @@ docker compose down
 - Kullanıcı kimliğiniz 1000 değilse `HOST_UID` ve `HOST_GID` değerlerini örneğin bir `.env` dosyasında ayarlayın.
 - Ana makineye hiçbir port açılmaz. Bir servise erişmek için `docker compose exec` kullanın; örneğin `docker compose exec redis redis-cli`.
 
-`tests/Fixture/docker` içindeki hepsi bir arada imaj, `composer test:docker:build` ve `composer test:docker:run` ile kullanılmaya devam edebilir.
-
 ---
 
 ## Yazar

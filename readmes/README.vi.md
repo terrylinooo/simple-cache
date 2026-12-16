@@ -552,8 +552,6 @@ docker compose down
 - Nếu ID người dùng của bạn không phải là 1000, hãy đặt `HOST_UID` và `HOST_GID`, chẳng hạn trong tệp `.env`.
 - Không có cổng nào được mở ra máy chủ (host). Hãy dùng `docker compose exec` để truy cập một dịch vụ, ví dụ `docker compose exec redis redis-cli`.
 
-Image tất cả trong một tại `tests/Fixture/docker` vẫn có thể dùng qua `composer test:docker:build` và `composer test:docker:run`.
-
 ---
 
 ## Tác giả

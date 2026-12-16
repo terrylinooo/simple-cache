@@ -552,8 +552,6 @@ docker compose down
 - 사용자 ID가 1000이 아니면 `.env` 파일 등에서 `HOST_UID`와 `HOST_GID`를 설정하세요.
 - 호스트에 공개되는 포트는 없습니다. 서비스에 접근하려면 `docker compose exec`를 사용하세요. 예: `docker compose exec redis redis-cli`.
 
-`tests/Fixture/docker`의 올인원 이미지도 `composer test:docker:build`와 `composer test:docker:run`으로 계속 사용할 수 있습니다.
-
 ---
 
 ## 제작자
