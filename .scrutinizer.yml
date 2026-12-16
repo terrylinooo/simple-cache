@@ -10,8 +10,22 @@ checks:
 # Only analyze the code. The tests run in GitHub Actions, which also uploads
 # the code coverage to Codecov.
 build:
+  image: default-jammy
+  environment:
+    php: 8.2
   nodes:
     analysis:
+      dependencies:
+        override:
+          - composer install --no-interaction --prefer-dist --no-dev
       tests:
         override:
           - php-scrutinizer-run
+    # The website configuration enables this node, so override it.
+    tests:
+      dependencies:
+        override:
+          - 'true'
+      tests:
+        override:
+          - 'true'
