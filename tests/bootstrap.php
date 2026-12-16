@@ -45,3 +45,16 @@ function create_tmp_directory(string $dir = '')
 
     return $dir;
 }
+
+/**
+ * Get the host of a service. The default is the local machine; the Docker
+ * Compose environment sets the variables, such as `REDIS_HOST`.
+ *
+ * @param string $service The service name.
+ *
+ * @return string
+ */
+function get_service_host(string $service): string
+{
+    return getenv(strtoupper($service) . '_HOST') ?: '127.0.0.1';
+}

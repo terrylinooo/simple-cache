@@ -125,4 +125,45 @@ abstract class DriverIntegrationTestCase extends CacheTestCase
         $this->assertSame(null, $cache->get('fkk'));
         $this->assertFalse($cache->has('fkk'));
     }
+
+    /**
+     * A stored falsy value must be readable and replaceable.
+     */
+    public function testDriverOverwriteFalsyValues()
+    {
+        $cache = $this->getCacheDriver();
+
+        foreach ([0, false, '', [], null] as $value) {
+            $this->assertTrue($cache->set('falsy', $value, 300));
+            $this->assertSame($value, $cache->get('falsy', 'default'));
+            $this->assertTrue($cache->set('falsy', 'new', 300));
+            $this->assertSame('new', $cache->get('falsy'));
+        }
+    }
+
+    /**
+     * A missing key must not prevent the remaining keys from being deleted.
+     */
+    public function testDriverDeleteMultipleWithMissingKey()
+    {
+        $cache = $this->getCacheDriver();
+
+        $cache->delete('missing');
+        $cache->set('foo', 'bar', 300);
+        $cache->deleteMultiple(['missing', 'foo']);
+
+        $this->assertFalse($cache->has('foo'));
+    }
+
+    /**
+     * Memcached treats a TTL longer than 30 days as a Unix timestamp.
+     */
+    public function testDriverTtlLongerThan30Days()
+    {
+        $cache = $this->getCacheDriver();
+
+        $cache->set('long', 'bar', 86400 * 40);
+        $this->assertSame('bar', $cache->get('long'));
+        $this->assertTrue($cache->has('long'));
+    }
 }

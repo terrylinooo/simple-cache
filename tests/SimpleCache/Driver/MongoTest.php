@@ -24,7 +24,9 @@ class MongoTest extends DriverIntegrationTestCase
 
     public function getCacheDriver()
     {
-        $cache = new Mongo();
+        $cache = new Mongo([
+            'host' => get_service_host('mongo'),
+        ]);
 
         return $cache;
     }
@@ -40,6 +42,7 @@ class MongoTest extends DriverIntegrationTestCase
         $this->expectException(AuthenticationException::class);
 
         $cache = new Mongo([
+            'host' => get_service_host('mongo'),
             'user' => 'admin',
             'pass' => '1234',
         ]);

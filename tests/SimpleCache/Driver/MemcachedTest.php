@@ -19,7 +19,7 @@ class MemcachedTest extends DriverIntegrationTestCase
     public function getCacheDriver()
     {
         $cache = new Memcached([
-            'host' => '127.0.0.1',
+            'host' => get_service_host('memcached'),
             'port' => 11211,
         ]);
 
@@ -54,5 +54,44 @@ class MemcachedTest extends DriverIntegrationTestCase
                 $unixSocketFilePath
             ));
         }
+    }
+
+    public function testClearKeepsItemsOfOtherApplications()
+    {
+        $server = new \Memcached();
+        $server->addServer(get_service_host('memcached'), 11211);
+        $server->set('other_app', 'keep', 300);
+
+        $cache = $this->getCacheDriver();
+        $cache->set('other_app', 'mine', 300);
+        $this->assertSame('keep', $server->get('other_app'));
+
+        $this->assertTrue($cache->clear());
+        $this->assertFalse($cache->has('other_app'));
+        $this->assertSame('keep', $server->get('other_app'));
+    }
+
+    public function testClearIsVisibleToOtherInstances()
+    {
+        $cache = $this->getCacheDriver();
+        $another = $this->getCacheDriver();
+
+        $cache->set('foo', 'bar', 300);
+        $this->assertSame('bar', $another->get('foo'));
+
+        $another->clear();
+        $this->assertNull($cache->get('foo'));
+
+        $cache->set('foo', 'new', 300);
+        $this->assertSame('new', $another->get('foo'));
+    }
+
+    public function testKeyWithSpace()
+    {
+        $cache = $this->getCacheDriver();
+        $saved = $cache->set('a b', 'bar', 300);
+
+        // Memcache replaces the space; Memcached refuses the key.
+        $this->assertSame($saved ? 'bar' : null, $cache->get('a b'));
     }
 }

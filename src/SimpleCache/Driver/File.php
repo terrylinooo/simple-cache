@@ -15,14 +15,18 @@ namespace Shieldon\SimpleCache\Driver;
 use Shieldon\SimpleCache\CacheProvider;
 use Shieldon\SimpleCache\Exception\CacheException;
 use DirectoryIterator;
+use function array_flip;
 use function chmod;
 use function file_exists;
 use function file_get_contents;
 use function file_put_contents;
+use function is_array;
 use function is_file;
+use function rename;
 use function rtrim;
 use function serialize;
-use function str_replace;
+use function strtr;
+use function tempnam;
 use function unlink;
 use function unserialize;
 
@@ -31,6 +35,17 @@ use function unserialize;
  */
 class File extends CacheProvider
 {
+    /**
+     * The characters that would let a key point to another directory, and the
+     * percent sign, so that the original key can be restored.
+     */
+    private const ESCAPED_CHARACTERS = [
+        '%'  => '%25',
+        '/'  => '%2F',
+        '\\' => '%5C',
+        "\0" => '%00',
+    ];
+
     protected $type = 'file';
 
     /**
@@ -72,7 +87,12 @@ class File extends CacheProvider
             return [];
         }
 
-        $data = unserialize(file_get_contents($filePath));
+        // The file may be deleted by another process at any time, or be corrupted.
+        $data = @unserialize((string) @file_get_contents($filePath));
+
+        if (!is_array($data) || !isset($data['ttl'], $data['timestamp'])) {
+            return [];
+        }
 
         return $data;
     }
@@ -95,11 +115,21 @@ class File extends CacheProvider
             'value'     => $value,
         ];
 
-        $filePath = $this->getFilePath($key);
-        
-        if (file_put_contents($filePath, serialize($contents))) {
-            chmod($filePath, 0640);
-            return true;
+        // Write to a temporary file first and then rename it, so that other
+        // processes never read an incomplete file.
+        $tmpPath = tempnam($this->storage, 'sc_');
+
+        if ($tmpPath !== false) {
+            if (file_put_contents($tmpPath, serialize($contents)) &&
+                chmod($tmpPath, 0640) &&
+                rename($tmpPath, $this->getFilePath($key))
+            ) {
+                return true;
+            }
+
+            // @codeCoverageIgnoreStart
+            unlink($tmpPath);
+            // @codeCoverageIgnoreEnd
         }
 
         // @codeCoverageIgnoreStart
@@ -162,13 +192,13 @@ class File extends CacheProvider
         $list = [];
 
         foreach ($directory as $file) {
-            $ext = $file->getExtension();
-
-            if ($file->isFile() && $ext === 'cache') {
-                $key = str_replace('.' . $ext, '', $file->getFilename());
+            if ($file->isFile() && $file->getExtension() === 'cache') {
+                $key = strtr($file->getBasename('.cache'), array_flip(self::ESCAPED_CHARACTERS));
                 $value = $this->doGet($key);
 
-                $list[$key] = $value;
+                if (!empty($value)) {
+                    $list[$key] = $value;
+                }
             }
         }
         return $list;
@@ -183,6 +213,6 @@ class File extends CacheProvider
      */
     private function getFilePath(string $key): string
     {
-        return $this->storage . '/' . $key . '.cache';
+        return $this->storage . '/' . strtr($key, self::ESCAPED_CHARACTERS) . '.cache';
     }
 }

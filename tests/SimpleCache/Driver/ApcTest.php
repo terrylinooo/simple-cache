@@ -16,6 +16,13 @@ use Shieldon\SimpleCache\Driver\Apc;
 
 class ApcTest extends DriverIntegrationTestCase
 {
+    protected function setUp(): void
+    {
+        if (!function_exists('apc_fetch')) {
+            $this->markTestSkipped('The APC functions are not available.');
+        }
+    }
+
     public function getCacheDriver()
     {
         $cache = new Apc();

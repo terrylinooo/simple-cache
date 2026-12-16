@@ -41,15 +41,28 @@ class CacheTest extends CacheTestCase
                 break;
 
             case 'redis':
+                $settings['host'] = get_service_host('redis');
                 $settings['user'] = 'hello';
                 $settings['pass'] = 'world';
                 $driver = new Cache($type, $settings);
                 break;
 
             case 'mysql':
+                $settings['host']   = get_service_host('mysql');
                 $settings['dbname'] = 'shieldon_unittest';
                 $settings['user']   = 'shieldon';
                 $settings['pass']   = 'taiwan';
+                $driver = new Cache($type, $settings);
+                break;
+
+            case 'memcache':
+            case 'memcached':
+                $settings['host'] = get_service_host('memcached');
+                $driver = new Cache($type, $settings);
+                break;
+
+            case 'mongo':
+                $settings['host'] = get_service_host('mongo');
                 $driver = new Cache($type, $settings);
                 break;
 
@@ -255,6 +268,10 @@ class CacheTest extends CacheTestCase
 
     public function testGarbageCollectionForApcDriver()
     {
+        if (!function_exists('apc_fetch')) {
+            $this->markTestSkipped('The APC functions are not available.');
+        }
+
         $this->garbageCollection('apc');
     }
 

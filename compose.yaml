@@ -1,0 +1,73 @@
+# Development environment. No ports are published to the host, so it never
+# conflicts with other services. See "Code Testing" in README.md.
+services:
+  app:
+    build:
+      context: ./docker/php
+      args:
+        PHP_VERSION: ${PHP_VERSION:-7.4}
+    image: simple-cache-dev:php${PHP_VERSION:-7.4}
+    # Set HOST_UID / HOST_GID if your user is not 1000, so that generated files belong to you.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    init: true
+    command: sleep infinity
+    volumes:
+      - .:/app
+    environment:
+      HOME: /tmp
+      MEMCACHED_HOST: memcached
+      MONGO_HOST: mongo
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
+    depends_on:
+      memcached:
+        condition: service_started
+      mongo:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0
+    # PHP 7.2 and 7.3 do not support the default authentication of MySQL 8.
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    environment:
+      MYSQL_DATABASE: shieldon_unittest
+      MYSQL_USER: shieldon
+      MYSQL_PASSWORD: taiwan
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      # Use TCP: the temporary server used for initialization only listens on the socket.
+      test: ["CMD", "mysql", "-h127.0.0.1", "-ushieldon", "-ptaiwan", "-e", "SELECT 1", "shieldon_unittest"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  redis:
+    image: redis:7-alpine
+    # An ACL user for testing the authentication; the default user needs no password.
+    command: ["redis-server", "--save", "", "--user", "hello", "on", ">world", "+@all", "~*"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  memcached:
+    image: memcached:1.6-alpine
+
+  mongo:
+    image: mongo:4.4
+    tmpfs:
+      - /data/db
+      - /data/configdb
+    healthcheck:
+      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

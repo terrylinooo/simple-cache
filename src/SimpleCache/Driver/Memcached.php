@@ -25,6 +25,8 @@ use function array_keys;
  */
 class Memcached extends CacheProvider
 {
+    use MemcacheTrait;
+
     protected $type = 'memcached';
 
     /**
@@ -106,52 +108,6 @@ class Memcached extends CacheProvider
     }
 
     /**
-     * Fetch a cache by an extended Cache Driver.
-     *
-     * @param string $key The key of a cache.
-     *
-     * @return array
-     */
-    protected function doGet(string $key): array
-    {
-        $content = $this->memcached->get($key);
-
-        if (empty($content)) {
-            return [];
-        }
-        $data = $content;
-
-        return $data;
-    }
-
-    /**
-     * Set a cache by an extended Cache Driver.
-     *
-     * @param string $key       The key of a cache.
-     * @param mixed  $value     The value of a cache. (serialized)
-     * @param int    $ttl       The time to live for a cache.
-     * @param int    $timestamp The time to store a cache.
-     *
-     * @return bool
-     */
-    protected function doSet(string $key, $value, int $ttl, int $timestamp): bool
-    {
-        $contents = [
-            'timestamp' => $timestamp,
-            'ttl'       => $ttl,
-            'value'     => $value,
-        ];
-
-        $result = $this->memcached->set(
-            $key,
-            $contents,
-            $ttl
-        );
-
-        return $result;
-    }
-
-    /**
      * Delete a cache by an extended Cache Driver.
      *
      * @param string $key The key of a cache.
@@ -160,33 +116,30 @@ class Memcached extends CacheProvider
      */
     protected function doDelete(string $key): bool
     {
-        return $this->memcached->delete($key);
+        return $this->memcached->delete($this->getKeyName($key));
     }
 
     /**
-     * Delete all caches by an extended Cache Driver.
-     *
-     * @return bool
+     * @inheritDoc
      */
-    protected function doClear(): bool
+    protected function fetchItems(array $names): array
     {
-        return $this->memcached->flush();
+        return $this->memcached->getMulti($names) ?: [];
     }
 
     /**
-     * Check if the cache exists or not.
-     *
-     * @param string $key The key of a cache.
-     *
-     * @return bool
+     * @inheritDoc
      */
-    protected function doHas(string $key): bool
+    protected function storeItem(string $name, $value, int $expiration): bool
     {
-        $content = $this->memcached->get($key);
+        return $this->memcached->set($name, $value, $expiration);
+    }
 
-        if (empty($content)) {
-            return false;
-        }
-        return true;
+    /**
+     * @inheritDoc
+     */
+    protected function addItem(string $name, $value): bool
+    {
+        return $this->memcached->add($name, $value);
     }
 }
