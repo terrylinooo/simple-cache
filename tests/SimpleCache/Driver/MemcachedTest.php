@@ -19,7 +19,7 @@ class MemcachedTest extends DriverIntegrationTestCase
     public function getCacheDriver()
     {
         $cache = new Memcached([
-            'host' => '127.0.0.1',
+            'host' => get_service_host('memcached'),
             'port' => 11211,
         ]);
 

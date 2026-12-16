@@ -18,7 +18,10 @@ class RedisTest extends DriverIntegrationTestCase
 {
     public function getCacheDriver()
     {
-        $cache = new Redis();
+        $cache = new Redis([
+            'host' => get_service_host('redis'),
+        ]);
+
         return $cache;
     }
 
@@ -37,6 +40,7 @@ class RedisTest extends DriverIntegrationTestCase
     {
         $cache = new Redis([
             'user' => 'hello',
+            'host' => get_service_host('redis'),
             'pass' => 'world',
         ]);
 

@@ -19,6 +19,7 @@ class MysqlTest extends DriverIntegrationTestCase
     public function getCacheDriver()
     {
         $cache = new Mysql([
+            'host' => get_service_host('mysql'),
             'dbname' => 'shieldon_unittest',
             'user' => 'shieldon',
             'pass' => 'taiwan',

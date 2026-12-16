@@ -493,26 +493,48 @@ Thank you for your interest in contributing to our project! We welcome contribut
 
 ### Code Testing
 
-We utilize a Docker image that includes various dependencies for our code testing. The image is based on `/tests/Fixture/docker/Dockerfile` and is preconfigured with the following components:
+The development environment is defined in `compose.yaml`. It runs PHP with all the required extensions, together with MySQL, Redis (with an ACL user), Memcached and MongoDB. All you need on your machine is Docker with Compose v2.
 
-- Redis
-- MongoDB
-- MySQL
-- PHP
-- Memcached
-- APCu
+Start the environment and install the dependencies:
 
-Follow the steps below to run the tests:
+```bash
+docker compose up -d --build --wait
+docker compose exec app composer install
+```
 
-- Make sure you have Docker installed on your machine. If not, you can download and install it from the official Docker website.
-- Navigate to the project directory and build the Docker image by running the following command:
-    ```
-    composer test:docker:build
-    ```
-- Once the Docker image is built, you can run the tests by executing the following command:
-    ```
-    composer test:docker:run
-    ```
+Run all tests, or only some of them:
+
+```bash
+docker compose exec app composer test
+docker compose exec app vendor/bin/phpunit --filter FileTest
+```
+
+Generate the code coverage report in `tests/report`:
+
+```bash
+XDEBUG_MODE=coverage docker compose up -d --wait
+docker compose exec app composer test
+```
+
+Use another PHP version (the default is 7.4):
+
+```bash
+PHP_VERSION=8.4 docker compose up -d --build --wait
+```
+
+The tests of the APC driver are skipped on PHP 8, because the APC functions are not available there.
+
+Stop the environment and remove its data:
+
+```bash
+docker compose down
+```
+
+- If your user ID is not 1000, set `HOST_UID` and `HOST_GID`, for example in a `.env` file.
+- No ports are published to the host. Use `docker compose exec` to access a service, for example `docker compose exec redis redis-cli`.
+
+The all-in-one image in `tests/Fixture/docker` is still available through `composer test:docker:build` and `composer test:docker:run`.
+
 - Observe the test results and make note of any failures or errors. The output will be displayed in the terminal.
 
 ---
