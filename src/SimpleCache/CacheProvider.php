@@ -18,7 +18,7 @@ use DateInterval;
 use Datetime;
 use function intval;
 use function is_null;
-use function rand;
+use function random_int;
 use function time;
 
 /**
@@ -194,7 +194,7 @@ abstract class CacheProvider implements CacheInterface
         }
 
         $chance = intval($divisor / $probability);
-        $hit    = rand(1, $chance);
+        $hit    = random_int(1, $chance);
         $list   = [];
 
         if ($hit === 1) {
