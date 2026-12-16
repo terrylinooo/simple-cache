@@ -552,13 +552,11 @@ docker compose down
 - Wenn Ihre Benutzer-ID nicht 1000 ist, setzen Sie `HOST_UID` und `HOST_GID`, zum Beispiel in einer `.env`-Datei.
 - Es werden keine Ports auf dem Host veröffentlicht. Greifen Sie mit `docker compose exec` auf einen Dienst zu, zum Beispiel `docker compose exec redis redis-cli`.
 
-Das All-in-one-Image in `tests/Fixture/docker` ist weiterhin über `composer test:docker:build` und `composer test:docker:run` verfügbar.
-
 ---
 
 ## Autor
 
-Erstellt von **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Deutsch)](https://terryl.in/de/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+Erstellt von **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Deutsch)](https://terryl.in/de/blog)
 
 Ebenfalls vom Autor: [PCDIY](https://pcdiy.com) — kostenlose Online-Tools und Dateikonverter für Medien und Code.
 

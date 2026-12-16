@@ -552,13 +552,11 @@ docker compose down
 - إذا لم يكن معرّف المستخدم لديك 1000، فاضبط `HOST_UID` و`HOST_GID`، في ملف `.env` مثلًا.
 - لا تُنشر أي منافذ على الجهاز المضيف. استخدم `docker compose exec` للوصول إلى أي خدمة، مثل `docker compose exec redis redis-cli`.
 
-لا تزال الصورة الشاملة في `tests/Fixture/docker` متاحة عبر `composer test:docker:build` و`composer test:docker:run`.
-
 ---
 
 ## المؤلف
 
-من تطوير **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (العربية)](https://terryl.in/ar/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+من تطوير **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (العربية)](https://terryl.in/ar/blog)
 
 من أعمال المؤلف أيضًا: [PCDIY](https://pcdiy.com) — أدوات مجانية عبر الإنترنت ومحوّلات ملفات للوسائط والأكواد.
 

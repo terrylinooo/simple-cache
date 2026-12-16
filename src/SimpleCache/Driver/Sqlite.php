@@ -14,6 +14,7 @@ namespace Shieldon\SimpleCache\Driver;
 
 use Shieldon\SimpleCache\CacheProvider;
 use PDO;
+use Exception;
 use function file_put_contents;
 use function rtrim;
 
@@ -94,7 +95,10 @@ class Sqlite extends CacheProvider
                 cache_value LONGTEXT
             );";
 
-            $this->db->query($sql);
+            // PHP 7 reports an error by returning false, and PHP 8 throws an exception.
+            if ($this->db->query($sql) === false) {
+                return false;
+            }
 
         // @codeCoverageIgnoreStart
         } catch (Exception $e) {

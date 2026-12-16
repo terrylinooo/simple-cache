@@ -104,7 +104,10 @@ class Mysql extends CacheProvider
                 PRIMARY KEY (`cache_key`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
-            $this->db->query($sql);
+            // PHP 7 reports an error by returning false, and PHP 8 throws an exception.
+            if ($this->db->query($sql) === false) {
+                return false;
+            }
 
         // @codeCoverageIgnoreStart
         } catch (Exception $e) {

@@ -35,9 +35,6 @@
         "sort-packages": true
     },
     "scripts": {
-        "test": "php vendor/phpunit/phpunit/phpunit",
-        "test:docker:build": "docker build -t simple-cache-test -f ./tests/Fixture/docker/Dockerfile .",
-        "test:docker:run": "docker run -v .:/test-app --rm simple-cache-test",
-        "test:docker:ssh": "docker run -v .:/test-app -it --entrypoint /bin/bash simple-cache-test "
+        "test": "php vendor/phpunit/phpunit/phpunit"
     }
 }

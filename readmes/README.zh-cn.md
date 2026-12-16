@@ -552,13 +552,11 @@ docker compose down
 - 如果你的用户 ID 不是 1000，请设置 `HOST_UID` 和 `HOST_GID`，例如写在 `.env` 文件中。
 - 不会向主机开放任何端口。请使用 `docker compose exec` 访问服务，例如 `docker compose exec redis redis-cli`。
 
-`tests/Fixture/docker` 中的一体化镜像仍可通过 `composer test:docker:build` 和 `composer test:docker:run` 使用。
-
 ---
 
 ## 作者
 
-由 **Terry Lin** 创建 — [terryl.in](https://terryl.in) · [Blog (简体中文)](https://terryl.in/zh-cn/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+由 **Terry Lin** 创建 — [terryl.in](https://terryl.in) · [Blog (简体中文)](https://terryl.in/zh-cn/blog)
 
 作者的其他作品：[PCDIY](https://pcdiy.com) — 免费的在线工具和文件转换器，适用于音视频媒体和代码。
 

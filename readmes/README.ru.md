@@ -552,13 +552,11 @@ docker compose down
 - Если ваш идентификатор пользователя не 1000, задайте `HOST_UID` и `HOST_GID`, например в файле `.env`.
 - Порты на хосте не публикуются. Для доступа к сервису используйте `docker compose exec`, например `docker compose exec redis redis-cli`.
 
-Универсальный образ из `tests/Fixture/docker` по-прежнему доступен через `composer test:docker:build` и `composer test:docker:run`.
-
 ---
 
 ## Автор
 
-Создано **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Русский)](https://terryl.in/ru/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+Создано **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Русский)](https://terryl.in/ru/blog)
 
 Другой проект автора: [PCDIY](https://pcdiy.com) — бесплатные онлайн-инструменты и конвертеры файлов для медиа и кода.
 

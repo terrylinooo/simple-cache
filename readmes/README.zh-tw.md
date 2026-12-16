@@ -552,13 +552,11 @@ docker compose down
 - 如果你的使用者 ID 不是 1000，請設定 `HOST_UID` 與 `HOST_GID`，例如寫在 `.env` 檔案中。
 - 不會對主機開放任何連接埠。請使用 `docker compose exec` 存取服務，例如 `docker compose exec redis redis-cli`。
 
-`tests/Fixture/docker` 中的一體式映像檔仍可透過 `composer test:docker:build` 與 `composer test:docker:run` 使用。
-
 ---
 
 ## 作者
 
-由 **Terry Lin** 開發 — [terryl.in](https://terryl.in) · [Blog (繁體中文)](https://terryl.in/zh-tw/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+由 **Terry Lin** 開發 — [terryl.in](https://terryl.in) · [Blog (繁體中文)](https://terryl.in/zh-tw/blog)
 
 作者的其他作品：[PCDIY](https://pcdiy.com/zh-tw/) — 免費的線上工具與檔案轉換器，適用於影音媒體與程式碼。
 
