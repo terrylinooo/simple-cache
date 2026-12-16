@@ -4,15 +4,33 @@
 | ------------- | --------------- | ------------- | ------------ |
 | ![build](https://github.com/terrylinooo/simple-cache/workflows/build/badge.svg?branch=master) | [![Build Status](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/build.png?b=master)](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/build-status/master) |  [![codecov](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/coverage.png?b=master)](https://codecov.io/gh/terrylinooo/simple-cache) |  [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/terrylinooo/simple-cache/?branch=master)
 
-Caching, a common performance-boosting technique, is a staple feature in many frameworks and libraries. This interoperability allows libraries to utilize existing caching implementations rather than creating their own. PSR-6 has addressed this issue, but its formal and verbose nature complicates simple use cases. PSR-16 is a simpler approach seeks to create a streamlined standard interface for common situations, ensuring compatibility with PSR-6 in a straightforward manner.
+<p>
+  <strong>English</strong> ·
+  <a href="readmes/README.zh-tw.md">繁體中文</a> ·
+  <a href="readmes/README.zh-cn.md">简体中文</a> ·
+  <a href="readmes/README.ja.md">日本語</a> ·
+  <a href="readmes/README.ko.md">한국어</a> ·
+  <a href="readmes/README.fr.md">Français</a> ·
+  <a href="readmes/README.de.md">Deutsch</a> ·
+  <a href="readmes/README.es.md">Español</a> ·
+  <a href="readmes/README.pt.md">Português</a> ·
+  <a href="readmes/README.it.md">Italiano</a> ·
+  <a href="readmes/README.ru.md">Русский</a> ·
+  <a href="readmes/README.tr.md">Türkçe</a> ·
+  <a href="readmes/README.vi.md">Tiếng Việt</a> ·
+  <a href="readmes/README.id.md">Bahasa Indonesia</a> ·
+  <a href="readmes/README.ar.md">العربية</a>
+</p>
+
+Caching is a common technique for improving performance, and a staple feature of many frameworks and libraries. A shared interface lets libraries use existing caching implementations instead of creating their own. PSR-6 addresses this, but its formal and verbose nature complicates simple use cases. PSR-16 is a simpler approach: a streamlined standard interface for common situations that is easy to make compatible with PSR-6.
 
 ***Showcase***
 
-Simple Cache is utilized in [Cache Master](https://github.com/terrylinooo/cache-master), a [WordPress Cache Plugin](https://wordpress.org/plugins/cache-master/), and it performs excellently. Check it out if you're running WordPress sites; it won't let you down.
+Simple Cache is used in [Cache Master](https://github.com/terrylinooo/cache-master), a [WordPress cache plugin](https://wordpress.org/plugins/cache-master/), and it performs excellently. Check it out if you're running WordPress sites; it won't let you down.
 
-#### Built-in drivers:
+#### Built-in drivers
 
-The required parameters are marked by an asterisk (*)
+The required parameters are marked by an asterisk (*).
 
 | Driver name  | `($driver)` | PHP modules | `($config)`                                                           |
 | ------------ | ----------- | ----------- | --------------------------------------------------------------------- |
@@ -27,17 +45,17 @@ The required parameters are marked by an asterisk (*)
 | LibMemcached | `memcached` | memcached   | `host`, `port`, `unix_socket`                                         |
 | WinCache     | `wincache`  | wincache    | -                                                                     |
 
-Note: 
+Note:
 
-- **WinCache** is excluded from unit testing since it's only used on Windows, and the testing processes are done on Linux environment.
-- `unix_socket` is empty by default, accepting the absolute path of the unix domain socket file. If it is set, `host` and `port` will be ignored.
+- **WinCache** is excluded from unit testing, since it is only used on Windows and the tests run on Linux.
+- `unix_socket` is empty by default and accepts the absolute path of a Unix domain socket file. If it is set, `host` and `port` are ignored.
 
-The following command displays a list of installed PHP modules.
+The following command displays a list of the installed PHP modules.
 
 ```bash
 php -m
 ```
-Before using, make sure the required PHP modules are installed on your system.
+Before using a driver, make sure the required PHP modules are installed on your system.
 
 ---
 
@@ -64,6 +82,7 @@ Before using, make sure the required PHP modules are installed on your system.
     - MySQL
     - SQLite
 - Garbage Collection
+- Contributing
 - Author
 - License
 
@@ -79,7 +98,7 @@ composer require shieldon/simple-cache
 
 ### `Cache`
 
-Class `Cache` is an adapter that not only allows the implemented instance of `Psr\SimpleCache\CacheInterface`, but also has built-in drivers already.
+The `Cache` class is an adapter that accepts any instance of `Psr\SimpleCache\CacheInterface`, and also comes with built-in drivers.
 
 ####  __construct(`$driver = ''`, `$config = []`)
 
@@ -97,13 +116,13 @@ $driver = new \Shieldon\SimpleCache\Cache('file', [
 
 (string|CacheInterface)
 
-The class name of a built-in driver, or a PSR-16 driver that implements `Psr\SimpleCache\CacheInterface`.
+The name of a built-in driver, or a PSR-16 driver that implements `Psr\SimpleCache\CacheInterface`.
 
 #### `$config`
 
 (array)
 
-An array of parameters will be passed to a built-in driver.
+An array of parameters that is passed to a built-in driver.
 
 Example:
 
@@ -168,7 +187,7 @@ $config = [
 
 ## API
 
-Those API methods are defined on `Psr\SimpleCache\CacheInterface`. Please check out the [PSR-16 document](https://www.php-fig.org/psr/psr-16/) to get the detailed explanation.
+These API methods are defined in `Psr\SimpleCache\CacheInterface`. Please check out the [PSR-16 document](https://www.php-fig.org/psr/psr-16/) for a detailed explanation.
 
 - set
 - get
@@ -186,8 +205,7 @@ Those API methods are defined on `Psr\SimpleCache\CacheInterface`. Please check 
 public function set(string $key, mixed value, $ttl = null);
 ```
 
-Note that **$ttl** accepts `null`,`int`,`DateInterval`.
-The `null` means that the key never expires until deleted.
+Note that **$ttl** accepts `null`, `int` and `DateInterval`. `null` means that the key never expires until it is deleted.
 
 Example:
 
@@ -291,8 +309,7 @@ if ($cache->has('foo3')) {
 public function setMultiple(iterable $values, $ttl = null): bool
 ```
 
-Note that **$ttl** accepts `null`,`int`,`DateInterval`.
-The `null` means that the key never expires until deleted.
+Note that **$ttl** accepts `null`, `int` and `DateInterval`. `null` means that the key never expires until it is deleted.
 
 Example:
 
@@ -383,9 +400,9 @@ if ($cache->clear()) {
 public function clearExpiredItems(): array
 ```
 
-This method returns a list of deleted cache keys.
+This method returns a list of the deleted cache keys.
 
-*Note*: **Redis** and **Memcache**, **Memcached** drivers will always return an empty array. See *Garbage Collection* section below.
+*Note*: The **Redis**, **Memcache** and **Memcached** drivers always return an empty array. See the *Garbage Collection* section below.
 
 Example:
 
@@ -413,9 +430,9 @@ var_dump($expiredItems);
 
 ## Build Data Schema
 
-The data schema needs to be built for the initial use of MySQL and SQLite drivers.
+The data schema needs to be built before using the MySQL and SQLite drivers for the first time.
 
-This API can be utilized for this purpose.
+This API can be used for this purpose.
 
 ```php
 $cache->rebuild();
@@ -448,7 +465,7 @@ CREATE TABLE IF NOT EXISTS cache_data (
 
 ## Garbage Collection
 
-For built-in drivers, enabling garbage collection will automatically clear expired cache from your system.
+For the built-in drivers, enabling garbage collection automatically clears expired cache items from your system.
 
 Use the following parameters:
 
@@ -460,9 +477,7 @@ $config = [
 ];
 ```
 
-This implies a 1% probability of executing garbage collection.
-Avoid setting it to 100% as it will unnecessarily fetch and check all keys one by one.
-
+This gives a 1% probability of running garbage collection. Avoid setting it to 100%, as it would unnecessarily fetch and check all keys one by one.
 
 Example:
 ```php
@@ -472,15 +487,15 @@ $driver = new \Shieldon\SimpleCache\Cache('file', [
 ]);
 ```
 
-You can just use the `gc_enable` to enable garbage collection.
+You can enable garbage collection with `gc_enable` alone.
 
 ### Note
 
-For the **Redis**, **Memcache**, and **Memcached** drivers, this method isn't necessary as expired items are automatically cleared.
+The **Redis**, **Memcache** and **Memcached** drivers don't need this, as expired items are cleared automatically.
 
 ---
 
-##  Contributing
+## Contributing
 
 Thank you for your interest in contributing to our project! We welcome contributions from everyone. Before getting started, please take a moment to review the guidelines below:
 
@@ -488,11 +503,11 @@ Thank you for your interest in contributing to our project! We welcome contribut
 
 - Fork the repository and create your branch from master.
 - Make sure your code follows our coding style and conventions.
-- Keep your code concise, well-documented, and modular.
+- Keep your code concise, well-documented and modular.
 - Write clear commit messages that describe the purpose of your changes.
 - Test your changes thoroughly to ensure they don't introduce any new issues.
 - Make sure your code builds successfully without any errors or warnings.
-- Update relevant documentation, including README files if necessary.
+- Update the relevant documentation, including the README files if necessary.
 - Submit a pull request (PR) to the master branch of the original repository.
 
 ### Code Testing
@@ -538,8 +553,6 @@ docker compose down
 - No ports are published to the host. Use `docker compose exec` to access a service, for example `docker compose exec redis redis-cli`.
 
 The all-in-one image in `tests/Fixture/docker` is still available through `composer test:docker:build` and `composer test:docker:run`.
-
-- Observe the test results and make note of any failures or errors. The output will be displayed in the terminal.
 
 ---
 
