@@ -15,12 +15,14 @@ namespace Shieldon\SimpleCache\Driver;
 use Shieldon\SimpleCache\CacheProvider;
 use Shieldon\SimpleCache\Exception\CacheException;
 use Redis as RedisServer;
+use RedisException;
 use Exception;
 use function array_keys;
 use function extension_loaded;
 use function unserialize;
 use function serialize;
 use function is_bool;
+use function stripos;
 
 /**
  * A cache driver class provided by Redis database.
@@ -112,17 +114,52 @@ class Redis extends CacheProvider
      */
     protected function auth(array $config = []): void
     {
-        if (!empty($config['pass'])) {
-            if ($this->getVersion() >= 6 && !empty($config['user'])) {
-                $this->redis->auth([
-                    $config['user'],
-                    $config['pass'],
-                ]);
-                return;
-            }
-
-            $this->redis->auth($config['pass']);
+        if (empty($config['pass'])) {
+            return;
         }
+
+        if (!empty($config['user']) && $this->authAsUser($config['user'], $config['pass'])) {
+            return;
+        }
+
+        $this->redis->auth($config['pass']);
+    }
+
+    /**
+     * Log in as an ACL user, which is supported since Redis 6.
+     *
+     * The server version can't be checked in advance, because a server that
+     * requires a password refuses every command before the authentication.
+     *
+     * @param string $user The username.
+     * @param string $pass The password.
+     *
+     * @return bool False if the server does not support ACL users.
+     *
+     * @throws RedisException
+     */
+    private function authAsUser(string $user, string $pass): bool
+    {
+        $error = null;
+
+        try {
+            $this->redis->auth([$user, $pass]);
+        } catch (RedisException $e) {
+            $error = $e;
+        }
+
+        $message = $error ? $error->getMessage() : (string) $this->redis->getLastError();
+
+        if (stripos($message, 'wrong number of arguments') !== false) {
+            $this->redis->clearLastError();
+            return false;
+        }
+
+        if ($error) {
+            throw $error;
+        }
+
+        return true;
     }
 
     /**

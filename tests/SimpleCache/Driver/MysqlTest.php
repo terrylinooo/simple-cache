@@ -59,4 +59,27 @@ class MysqlTest extends DriverIntegrationTestCase
         $this->assertSame($items['foo9']['value'], 'bar9');
         $this->assertSame($items['foo10']['value'], 'bar10');
     }
+
+    public function testCustomTable()
+    {
+        $default = $this->getCacheDriver();
+        $default->rebuild();
+        $default->set('table_test', 'default');
+
+        $cache = new Mysql([
+            'host' => get_service_host('mysql'),
+            'dbname' => 'shieldon_unittest',
+            'user' => 'shieldon',
+            'pass' => 'taiwan',
+            'table' => 'custom-cache',
+        ]);
+
+        $this->assertTrue($cache->rebuild());
+        $cache->clear();
+        $this->assertFalse($cache->has('table_test'));
+
+        $cache->set('table_test', 'custom');
+        $this->assertSame('custom', $cache->get('table_test'));
+        $this->assertSame('default', $default->get('table_test'));
+    }
 }

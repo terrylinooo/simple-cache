@@ -51,7 +51,7 @@ trait SqlTrait
      */
     protected function doGet(string $key): array
     {
-        $sql = 'SELECT * FROM ' . $this->table . '
+        $sql = 'SELECT * FROM `' . $this->table . '`
             WHERE cache_key = :cache_key';
 
         $query = $this->db->prepare($sql);
@@ -80,16 +80,9 @@ trait SqlTrait
      */
     protected function doSet(string $key, $value, int $ttl, int $timestamp): bool
     {
-        $cacheData = $this->get($key);
-
-        $sql = 'INSERT INTO ' . $this->table . ' (cache_key, cache_value) 
+        // Both MySQL and SQLite support REPLACE, which needs no prior lookup.
+        $sql = 'REPLACE INTO `' . $this->table . '` (cache_key, cache_value)
             VALUES (:cache_key, :cache_value)';
-
-        if (!empty($cacheData)) {
-            $sql = 'UPDATE ' . $this->table . ' 
-                SET cache_value = :cache_value 
-                WHERE cache_key = :cache_key';
-        }
 
         $query = $this->db->prepare($sql);
 
@@ -114,7 +107,7 @@ trait SqlTrait
      */
     protected function doDelete(string $key): bool
     {
-        $sql = 'DELETE FROM ' . $this->table . ' 
+        $sql = 'DELETE FROM `' . $this->table . '`
             WHERE cache_key = ?';
 
         $query = $this->db->prepare($sql);
@@ -130,7 +123,7 @@ trait SqlTrait
      */
     protected function doClear(): bool
     {
-        $sql = 'TRUNCATE TABLE ' . $this->table;
+        $sql = 'TRUNCATE TABLE `' . $this->table . '`';
 
         $query = $this->db->prepare($sql);
         $result = $query->execute();
@@ -147,7 +140,7 @@ trait SqlTrait
      */
     protected function doHas(string $key): bool
     {
-        $sql = 'SELECT COUNT(*) FROM ' . $this->table . '
+        $sql = 'SELECT COUNT(*) FROM `' . $this->table . '`
             WHERE cache_key = :cache_key';
 
         $query = $this->db->prepare($sql);
@@ -167,7 +160,7 @@ trait SqlTrait
     {
         $list = [];
 
-        $sql = 'SELECT * FROM ' . $this->table;
+        $sql = 'SELECT * FROM `' . $this->table . '`';
 
         $query = $this->db->prepare($sql);
         $query->execute();

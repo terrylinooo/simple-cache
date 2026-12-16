@@ -375,6 +375,8 @@ if ($cache->clear()) {
 // All cached data has been deleted successfully.
 ```
 
+*Note*: The **Memcache** and **Memcached** drivers only clear their own items, and don't affect other applications on the same server.
+
 ### clearExpiredItems `Non-PSR-16`
 
 ```php
@@ -418,6 +420,8 @@ This API can be utilized for this purpose.
 ```php
 $cache->rebuild();
 ```
+
+If the `table` setting of the MySQL driver is changed, call it again to create the new table.
 
 Or build it manually.
 

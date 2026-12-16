@@ -56,6 +56,8 @@ class Mysql extends CacheProvider
 
         $this->assertSettingFields($config);
         $this->connect($config);
+
+        $this->table = $config['table'];
     }
 
     /**

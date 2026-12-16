@@ -167,15 +167,14 @@ abstract class CacheProvider implements CacheInterface
     {
         $this->assertArgumentIterable($keys);
 
+        $result = true;
+
+        // Keep going after a failure, so that the remaining keys are deleted.
         foreach ($keys as $key) {
-            if (!$this->doDelete($key)) {
-                // @codeCoverageIgnoreStart
-                return false;
-                // @codeCoverageIgnoreEnd
-            }
+            $result = $this->delete($key) && $result;
         }
 
-        return true;
+        return $result;
     }
 
     /**
@@ -204,6 +203,8 @@ abstract class CacheProvider implements CacheInterface
 
             if (!empty($data)) {
                 foreach ($data as $key => $value) {
+                    // PHP converts numeric string keys of an array to integers.
+                    $key      = (string) $key;
                     $ttl      = (int) $value['ttl'];
                     $lasttime = (int) $value['timestamp'];
 

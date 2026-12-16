@@ -310,7 +310,7 @@ class Mongo extends CacheProvider
             $this->mongo->executeBulkWrite(
                 $this->getCollectionName(),
                 $bulk,
-                $this->concern
+                ['writeConcern' => $this->concern]
             );
         // @codeCoverageIgnoreStart
         } catch (BulkWriteException $e) {
