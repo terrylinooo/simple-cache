@@ -6,81 +6,50 @@ on:
   pull_request:
     branches: [ master ]
 
+permissions:
+  contents: read
+
 jobs:
   run:
-      runs-on: ${{ matrix.operating-system }}
-      strategy:
-        matrix:
-          operating-system: [ubuntu-latest]
-          php-versions: ['7.2', '7.3', '7.4']
-          mongodb-version: ['4.0']
-      name: PHP ${{ matrix.php-versions }}
- 
-      steps:
-        - uses: actions/checkout@v2
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-versions: ['7.2', '7.3', '7.4', '8.4']
+    name: PHP ${{ matrix.php-versions }}
+    env:
+      PHP_VERSION: ${{ matrix.php-versions }}
+      XDEBUG_MODE: coverage
 
-        - name: Setup PHP with Xdebug
-          uses: shivammathur/setup-php@v2
-          with:
-            php-version: ${{ matrix.php-versions }}
-            extensions: mbstring, pdo, pdo_mysql, intl, zip, redis, ctype, json, apc, apcu, memcache, memcached, mongodb
-            ini-values: apc.enable_cli=On
-            coverage: xdebug
-        
-        - name: Start MySQL service
-          run: sudo service mysql start
+    steps:
+      - uses: actions/checkout@v4
 
-        - name: MySQL - Create database.
-          run: sudo mysql -uroot -proot -h 127.0.0.1 -e 'CREATE DATABASE shieldon_unittest;'
+      # The services and PHP extensions are defined in compose.yaml.
+      - name: Start the environment
+        run: |
+          echo "HOST_UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "HOST_GID=$(id -g)" >> "$GITHUB_ENV"
+          export HOST_UID=$(id -u) HOST_GID=$(id -g)
+          docker compose up -d --build --wait
 
-        - name: MySQL - Create user.	
-          run: sudo mysql -uroot -proot -h 127.0.0.1 -e "CREATE USER 'shieldon'@'localhost' IDENTIFIED WITH mysql_native_password BY 'taiwan';"	
+      - name: Install dependencies
+        run: docker compose exec -T app composer install --prefer-dist --no-interaction
 
-        - name: MySQL - Grant permission.	
-          run: sudo mysql -uroot -proot -h 127.0.0.1 -e "GRANT ALL ON shieldon_unittest.* TO 'shieldon'@'localhost';"
+      - name: Run tests
+        run: docker compose exec -T app composer test
 
-        - name: Install Redis service.
-          run: sudo apt-get install -y redis-server
+      - name: Show the service logs
+        if: failure()
+        run: docker compose logs
 
-        - name: Set Redis ACL authorization
-          run: |
-            sudo chmod +x ./.github/workflows/update_acl.sh
-            sudo ./.github/workflows/update_acl.sh
+      # The report has the paths inside the container.
+      - name: Fix the paths of the coverage report
+        if: matrix.php-versions == '7.4'
+        run: sed -i "s#/app/#$GITHUB_WORKSPACE/#g" coverage.xml
 
-        - name: Debug - Show redis.conf
-          run: sudo cat /etc/redis/redis.conf
-
-        - name: Debug - Show users.acl
-          run: sudo cat /etc/redis/users.acl
-
-        - name: Start Redis service.
-          run: sudo service redis-server restart
- 
-        - name: Install Memcached service.
-          run: sudo apt-get install -y memcached
-
-        - name: Start Memcached service.
-          run: sudo service memcached start
-
-        - name: Start MongoDB v${{ matrix.mongodb-version }}
-          uses: supercharge/mongodb-github-action@1.2.0
-       
-        - name: Create a folder for testing.
-          run: sudo mkdir /home/runner/work/simple-cache/simple-cache/tmp
-        
-        - name: Make folder writable.
-          run: sudo chmod 777 /home/runner/work/simple-cache/simple-cache/tmp
-
-        - name: Install dependencies
-          run: composer install --prefer-dist --no-interaction --dev
-
-        - name: Update packages
-          run: composer self-update
-
-        - name: Run tests.
-          run: composer test
-
-        - name: Upload coverage to Codecov
-          uses: codecov/codecov-action@v1
-          with:
-            file: ./coverage.xml
+      - name: Upload coverage to Codecov
+        if: matrix.php-versions == '7.4'
+        uses: codecov/codecov-action@v5
+        with:
+          files: ./coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
