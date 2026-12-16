@@ -556,7 +556,7 @@ docker compose down
 
 ## 作者
 
-**Terry Lin** によって開発されました — [terryl.in](https://terryl.in) · [Blog (日本語)](https://terryl.in/ja/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+**Terry Lin** によって開発されました — [terryl.in](https://terryl.in) · [Blog (日本語)](https://terryl.in/ja/blog)
 
 作者のその他のプロジェクト：[PCDIY](https://pcdiy.com/ja/) — メディアとコードのための無料オンラインツールとファイル変換。
 

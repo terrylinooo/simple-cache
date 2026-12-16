@@ -556,7 +556,7 @@ docker compose down
 
 ## 作者
 
-由 **Terry Lin** 開發 — [terryl.in](https://terryl.in) · [Blog (繁體中文)](https://terryl.in/zh-tw/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+由 **Terry Lin** 開發 — [terryl.in](https://terryl.in) · [Blog (繁體中文)](https://terryl.in/zh-tw/blog)
 
 作者的其他作品：[PCDIY](https://pcdiy.com/zh-tw/) — 免費的線上工具與檔案轉換器，適用於影音媒體與程式碼。
 

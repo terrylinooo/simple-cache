@@ -556,7 +556,7 @@ docker compose down
 
 ## 제작자
 
-**Terry Lin** 제작 — [terryl.in](https://terryl.in) · [Blog (한국어)](https://terryl.in/ko/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+**Terry Lin** 제작 — [terryl.in](https://terryl.in) · [Blog (한국어)](https://terryl.in/ko/blog)
 
 제작자의 다른 프로젝트: [PCDIY](https://pcdiy.com/ko/) — 미디어와 코드를 위한 무료 온라인 도구 및 파일 변환기.
 

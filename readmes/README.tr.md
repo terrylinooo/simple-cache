@@ -556,7 +556,7 @@ docker compose down
 
 ## Yazar
 
-**Terry Lin** tarafından oluşturuldu — [terryl.in](https://terryl.in) · [Blog (Türkçe)](https://terryl.in/tr/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+**Terry Lin** tarafından oluşturuldu — [terryl.in](https://terryl.in) · [Blog (Türkçe)](https://terryl.in/tr/blog)
 
 Yazarın diğer projesi: [PCDIY](https://pcdiy.com) — medya ve kod için ücretsiz çevrimiçi araçlar ve dosya dönüştürücüler.
 

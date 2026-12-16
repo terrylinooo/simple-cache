@@ -556,7 +556,7 @@ docker compose down
 
 ## Tác giả
 
-Phát triển bởi **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Tiếng Việt)](https://terryl.in/vi/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+Phát triển bởi **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Tiếng Việt)](https://terryl.in/vi/blog)
 
 Dự án khác của tác giả: [PCDIY](https://pcdiy.com) — công cụ trực tuyến và trình chuyển đổi tệp miễn phí cho nội dung đa phương tiện và mã nguồn.
 

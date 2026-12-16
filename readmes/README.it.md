@@ -556,7 +556,7 @@ docker compose down
 
 ## Autore
 
-Creato da **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Italiano)](https://terryl.in/it/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+Creato da **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Italiano)](https://terryl.in/it/blog)
 
 Dello stesso autore: [PCDIY](https://pcdiy.com) — strumenti online e convertitori di file gratuiti per contenuti multimediali e codice.
 

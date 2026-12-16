@@ -556,7 +556,7 @@ docker compose down
 
 ## Penulis
 
-Dibuat oleh **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Bahasa Indonesia)](https://terryl.in/id/blog) · [X (@terrylinooo)](https://x.com/terrylinooo)
+Dibuat oleh **Terry Lin** — [terryl.in](https://terryl.in) · [Blog (Bahasa Indonesia)](https://terryl.in/id/blog)
 
 Proyek lain dari penulis: [PCDIY](https://pcdiy.com) — alat online dan konverter file gratis untuk media dan kode.
 
