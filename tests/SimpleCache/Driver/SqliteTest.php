@@ -56,4 +56,24 @@ class SqliteTest extends DriverIntegrationTestCase
         $this->assertSame($items['foo9']['value'], 'bar9');
         $this->assertSame($items['foo10']['value'], 'bar10');
     }
+
+    public function testRebuildReturnsFalseOnFailure()
+    {
+        $storage = create_tmp_directory('broken-sqlite');
+        file_put_contents($storage . '/cache.sqlite3', str_repeat('This is not a database. ', 100));
+
+        // rebuild() writes the error to stderr, which PHPUnit would report as a
+        // failure of the isolated test, so run it in another process.
+        $code = sprintf(
+            'require %s; $cache = new %s(["storage" => %s]); echo json_encode($cache->rebuild());',
+            var_export(dirname(BOOTSTRAP_DIR) . '/vendor/autoload.php', true),
+            Sqlite::class,
+            var_export($storage, true)
+        );
+        $output = shell_exec(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code) . ' 2>/dev/null');
+
+        $this->assertSame('false', $output);
+
+        unlink($storage . '/cache.sqlite3');
+    }
 }

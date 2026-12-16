@@ -552,8 +552,6 @@ docker compose down
 - Jika ID pengguna Anda bukan 1000, atur `HOST_UID` dan `HOST_GID`, misalnya di file `.env`.
 - Tidak ada port yang dibuka ke host. Gunakan `docker compose exec` untuk mengakses layanan, misalnya `docker compose exec redis redis-cli`.
 
-Image all-in-one di `tests/Fixture/docker` masih tersedia melalui `composer test:docker:build` dan `composer test:docker:run`.
-
 ---
 
 ## Penulis
